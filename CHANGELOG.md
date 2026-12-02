@@ -2,6 +2,12 @@
 
 The QTR connector reads the newest entry and shows it to people on an older version of the skill, so write each entry for them: what they can do now, in a line or two.
 
+## 1.1.9 (2026-12-03)
+
+- Team plans from Claude: ask what everyone is working on this week, write your own plan for the team, and set the team's priorities, each saved once you say yes.
+- Wins: Claude can mark a task, a goal or a few words of your own as a win, list your wins or a teammate's, and remove one.
+- Picking a quarter on the dock now starts the Week and Today cards at that quarter's first week and day.
+
 ## 1.1.8 (2026-12-03)
 
 - Check in from Claude: "check in for me" drafts your answers to the team's check-in questions, and posts them once you say yes. Claude can also mark you Off for the day, take a check-in back, and tell you who has checked in today.

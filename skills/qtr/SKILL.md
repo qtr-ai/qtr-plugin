@@ -13,18 +13,18 @@ compatibility: >-
   Needs the QTR MCP connector (https://api.qtr.ai/mcp/sse) and a QTR account, Free or Pro. A few REST
   routes work with the same sign-in.
 metadata:
-  version: "1.1.8"
+  version: "1.1.9"
 ---
 
 # QTR
 
-QTR is a planner built around Working Backwards: goals for the quarter, a plan for each week, then the day's tasks. Ansel is QTR's own assistant. The QTR connector gives you nearly everything the app and Ansel can do: about 190 tools, with names like `get_tasks`, `create_task` and `get_day_brief`.
+QTR is a planner built around Working Backwards: goals for the quarter, a plan for each week, then the day's tasks. Ansel is QTR's own assistant. The QTR connector gives you nearly everything the app and Ansel can do: about 200 tools, with names like `get_tasks`, `create_task` and `get_day_brief`.
 
 If the QTR tools aren't available, help the user connect first. The steps are in [references/setup.md](references/setup.md).
 
 ## Keeping this skill current
 
-This is version 1.1.8 of the QTR skill. The first time you use the QTR connector in a conversation, call `get_skill_version` with `version: "1.1.8"`.
+This is version 1.1.9 of the QTR skill. The first time you use the QTR connector in a conversation, call `get_skill_version` with `version: "1.1.9"`.
 
 If `upToDate` is `false`, tell the user once, before your answer: "We've made changes to the QTR skill. Please update it." Add what changed, from `changes`, and the line from `howToUpdate` for the app you're in: `claudeApps` on claude.ai, Claude Desktop or Cowork, `claudeCode` in Claude Code, `otherAgents` anywhere else. Then carry on with the request, and don't bring it up again in that conversation. Any other answer, or no answer, needs no mention.
 
@@ -109,6 +109,9 @@ A button in a view can also send you a message as the user, such as "Time-block 
 | "I ran today" | `check_in_challenge` |
 | "How did the team's week go?", "What's on Priya's plate?" | `get_team_digest`, `get_tasks` with `member` |
 | "Check in for me", "Have I checked in?", "Who checked in today?" | `get_checkin` (with `team: true` for teammates), then `post_checkin` once the user agrees to the answers (rule 1) |
+| "What's everyone working on this week?", "Write my plan for the team" | `get_team_plans`; the user's own plan with `save_week_plan` and `workspace` (rule 1) |
+| "Set the team's priorities for the week" | `get_team_plans`, then `save_team_priorities` with the full text (rule 1) |
+| "Mark that as a win", "What wins did Priya have?" | `mark_win` (rule 1), `get_wins` with `member` |
 | "What's on my desk?", "Open my Launch goal", "Tidy my desk" | `get_desk`, `ui_command` (QTR must be open on the desk) |
 | "Connect Asana" | `ui_command` with `start_connect` (the user signs in themselves) |
 | "Find everything about the launch" | `search`, then `fetch` to read one result in full, or `ask_brain` for a question answered from their own content |
