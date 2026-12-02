@@ -13,7 +13,7 @@ compatibility: >-
   Needs the QTR MCP connector (https://api.qtr.ai/mcp/sse) and a QTR account, Free or Pro. A few REST
   routes work with the same sign-in.
 metadata:
-  version: "1.1.6"
+  version: "1.1.7"
 ---
 
 # QTR
@@ -24,7 +24,7 @@ If the QTR tools aren't available, help the user connect first. The steps are in
 
 ## Keeping this skill current
 
-This is version 1.1.6 of the QTR skill. The first time you use the QTR connector in a conversation, call `get_skill_version` with `version: "1.1.6"`.
+This is version 1.1.7 of the QTR skill. The first time you use the QTR connector in a conversation, call `get_skill_version` with `version: "1.1.6"`.
 
 If `upToDate` is `false`, tell the user once, before your answer: "We've made changes to the QTR skill. Please update it." Add what changed, from `changes`, and the line from `howToUpdate` for the app you're in: `claudeApps` on claude.ai, Claude Desktop or Cowork, `claudeCode` in Claude Code, `otherAgents` anywhere else. Then carry on with the request, and don't bring it up again in that conversation. Any other answer, or no answer, needs no mention.
 
@@ -83,6 +83,7 @@ A button in a view can also send you a message as the user, such as "Time-block 
 | "Brief me", "How does today look?" / "Wrap up my day" | `get_day_brief` (`part`: `morning` or `evening`) |
 | "What's on today / tomorrow / this week?", "What's overdue?" | `get_tasks` with `when` set to their phrase |
 | "What should I do next?" | `prioritize` |
+| "Show me my completed tasks" | `get_profile`: if `showCompletedTasks` is false they are hidden, so say so and offer `update_profile` with `showCompletedTasks: true` |
 | "Add: call the bank on Friday" | `create_task` with `periodType: "day"` and that Friday's date |
 | "Add these: call the bank, book the dentist, renew my passport" | `create_tasks`, one call for all of them |
 | "Move everything overdue to this week" | `reschedule_overdue` (rule 1) |
@@ -96,6 +97,8 @@ A button in a view can also send you a message as the user, such as "Time-block 
 | "What's my plan this week?" / "Save this as my week plan" | `get_week_plan` / `save_week_plan` |
 | "What's waiting for my approval?" | `list_pending_proposals`, then `approve_proposal` or `reject_proposal` per change |
 | "Undo what Ansel did this morning" | `get_recent_changes`, then `undo_proposal` |
+| "Repeat this every week for 4 weeks" | `update_task` or `create_task` with the `recurrenceRule` and a `recurrenceEndDate` on the last day |
+| "Cancel my plan", "Can I get a refund?" | `ui_command` with `open_settings` and `section: "plan-billing"`: cancelling and refunds are the user's own step (see people-and-apps.md) |
 | "Make my gym a routine", "That's not a routine", "Use a bike icon for cycling" | `update_task` with `kind` or `icon` |
 | "Every Friday at 4, draft my weekly review" | `create_routine` (rule 1): Ansel's own scheduled routine, never gym or lunch |
 | "Remember my sister's birthday is 3 May" / "What do you know about me?" | `remember` / `get_memory` |

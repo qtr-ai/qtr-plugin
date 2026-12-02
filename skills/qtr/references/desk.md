@@ -10,6 +10,7 @@ In the QTR app, the user works on a desk of cards. Two connector tools reach the
 - [When QTR isn't open](#when-qtr-isnt-open)
 - [How commands behave](#how-commands-behave)
 - [Desk commands](#desk-commands)
+- [What the user sees](#what-the-user-sees)
 - [What only the user can do](#what-only-the-user-can-do)
 
 ## When QTR isn't open
@@ -53,6 +54,7 @@ Card ids: `today`, `week`, `quarter`, `cascade`, `calendar`, `photocal`, `inbox`
 | `open_note` | noteId |  |
 | `open_book` | bookId |  |
 | `search_notebook_ui` | query |  |
+| `open_focus` | none |  |
 | `start_breather` | none |  |
 | `start_meditation` | script? |  |
 | `draw_gita` | none |  |
@@ -73,7 +75,7 @@ Card ids: `today`, `week`, `quarter`, `cascade`, `calendar`, `photocal`, `inbox`
 | `deal` | name: today | notes |  |
 | `tidy` | focus?: cardId |  |
 | `fit_everything` | none |  |
-| `infinite_canvas` | on: true | false |  |
+| `infinite_canvas` | on: true | false. With it on the desk grows past the window, and Ansel's coin docks at the bottom right whenever his card is out of view |  |
 | `clear_desk` | none |  |
 | `lock_desk` | locked: true | false. Only unlock when the user asks. |  |
 | `install_pack` | packId |  |
@@ -89,6 +91,12 @@ Card ids: `today`, `week`, `quarter`, `cascade`, `calendar`, `photocal`, `inbox`
 | `delete_desk` | deskId | yes |
 | `leave_shared_card` | cardId | yes |
 | `sign_out` | none | yes |
+
+## What the user sees
+
+- **Ansel's card** always sits in front of every other card; the other cards come to the front when pressed or hovered, and scrolling inside a card stays in that card.
+- **The Calendar card** is a month picker over the picked day's rows. Its Day, Week and Month tabs open one page beside it, and `set_calendar_view` (`day`, `week` or `month`) switches it.
+- **Every card's menu** has Hide completed tasks or Show completed tasks, the same switch as in Settings.
 
 ## What only the user can do
 

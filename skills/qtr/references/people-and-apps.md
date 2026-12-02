@@ -24,6 +24,9 @@ These need a team workspace, named with `workspace`:
 | "Give this to Kim and Ravi" | `create_task` or `update_task` with `assignees`: everyone the task is for |
 | "Add Ravi to this", "Take Kim off this" | `update_task` with `addAssignees` or `removeAssignees`; the others stay on it. `bulk_update_tasks` takes both for several tasks |
 
+- **Check-ins:** the Check in button on the Today card, and the Week card's Check-ins page, in a team workspace are the user's own step. Claude can read the team's week with `get_team_digest` and `get_team_tasks`, but there is no tool to post or clear a check-in; open the card for them with `ui_command` (`open_card`) and let them write it.
+- **Plans:** each member writes their own plan for the week in a team workspace; the Week card hides "Write your plan" and "Plan the week with Ansel" once the user's own plan has text.
+
 ## Sharing lists, goals and desks
 
 - **Read:**
@@ -81,6 +84,7 @@ Asana, Todoist and ClickUp:
 |---|---|
 | "What's my time zone?" | `get_profile` (also the first day of the week, theme and preferences) |
 | "Change my name", "dark theme", "hide completed tasks" | `update_profile` (`name`, `theme`, `calendarView`, `showCompletedTasks`) |
+| "Cancel my plan", "Can I get a refund?" | The user's own step: `ui_command` with `open_settings` and `section: "plan-billing"`. Cancel there offers to keep Pro until the end of the period (no refund), or to end it now: a full refund of what they paid if the latest charge is within 7 days, otherwise a prorated refund for the unused days. The dialog shows the exact amount. No tool cancels or refunds, so don't promise one |
 | "Start my week on Monday", "I moved to London" | `update_week_and_time_settings` (rule 1) |
 | "What plan am I on?", "How much AI do I have left?" | `get_plan` |
 | "What's my score?", "...my streak?" | `get_score`, `get_streak` |

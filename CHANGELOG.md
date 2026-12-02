@@ -2,6 +2,12 @@
 
 The QTR connector reads the newest entry and shows it to people on an older version of the skill, so write each entry for them: what they can do now, in a line or two.
 
+## 1.1.7 (2026-12-03)
+
+- Goals nothing has been done on are described kindly, as "Not started" and ready for a first step, with no percentages.
+- Ask for your completed tasks and Claude checks whether the "Hide completed tasks" setting is hiding them, and offers to turn it on.
+- Claude knows how repeats end ("every week for 4 weeks"), how cancelling and refunds work, and the desk's newest behaviour: Ansel always in front, the Calendar card's Day, Week and Month page, and Ansel's coin on an infinite canvas.
+
 ## 1.1.6 (2026-11-26)
 
 - Bring what Claude knows about you into QTR: say "tell QTR what you know about me", and Ansel keeps it as memories. You can also paste a summary from ChatGPT or Gemini.

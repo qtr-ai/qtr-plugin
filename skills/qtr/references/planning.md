@@ -37,6 +37,8 @@ The commitment matters more than the clock:
 | "sometime", "later", no time at all | leave the period out: it lands in Today, or say `inbox` for no period |
 
 - **Repeating tasks:** `create_task` takes `recurrenceRule` as an RRULE, for example `FREQ=WEEKLY;BYDAY=MO`, with `recurrenceStartDate`, `recurrenceEndDate` and `recurrenceTimezone`. `create_recurring_task` builds one step by step.
+  - **A repeat that ends:** for "every week for the next 4 weeks", set `recurrenceEndDate` to the last day it should happen. In the app the same choice is the Ends row under Repeat (never, after 4, 8 or 12 times, or a date), and Custom… in that menu opens a dialog for any pattern: every N days, weeks, months or years, which weekdays, and when it ends.
+- **Completed tasks:** the user's "Hide completed tasks" setting (`get_profile` shows `preferences.showCompletedTasks`) leaves finished tasks out of what `get_tasks` returns. When someone asks to see completed tasks and the list shows none, check the setting before searching other periods: say it is off and, if they want them shown, turn it on with `update_profile` (`showCompletedTasks: true`). Every card's menu in the app has the same switch.
 - **Several at once:** `create_tasks` takes up to 50 tasks, each set up as `create_task` would be, in one call. It makes each one on its own and lists any it couldn't, with why; a Free plan limit stops the rest.
 - **Subtasks:** pass `parentTaskId`.
 - **Placement:**
