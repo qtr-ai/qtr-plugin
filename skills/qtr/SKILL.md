@@ -13,7 +13,7 @@ compatibility: >-
   Needs the QTR MCP connector (https://api.qtr.ai/mcp/sse) and a QTR account, Free or Pro. A few REST
   routes work with the same sign-in.
 metadata:
-  version: "1.1.7"
+  version: "1.1.8"
 ---
 
 # QTR
@@ -24,7 +24,7 @@ If the QTR tools aren't available, help the user connect first. The steps are in
 
 ## Keeping this skill current
 
-This is version 1.1.7 of the QTR skill. The first time you use the QTR connector in a conversation, call `get_skill_version` with `version: "1.1.7"`.
+This is version 1.1.8 of the QTR skill. The first time you use the QTR connector in a conversation, call `get_skill_version` with `version: "1.1.8"`.
 
 If `upToDate` is `false`, tell the user once, before your answer: "We've made changes to the QTR skill. Please update it." Add what changed, from `changes`, and the line from `howToUpdate` for the app you're in: `claudeApps` on claude.ai, Claude Desktop or Cowork, `claudeCode` in Claude Code, `otherAgents` anywhere else. Then carry on with the request, and don't bring it up again in that conversation. Any other answer, or no answer, needs no mention.
 
@@ -108,6 +108,7 @@ A button in a view can also send you a message as the user, such as "Time-block 
 | "Start a 25-minute focus" | `start_focus` |
 | "I ran today" | `check_in_challenge` |
 | "How did the team's week go?", "What's on Priya's plate?" | `get_team_digest`, `get_tasks` with `member` |
+| "Check in for me", "Have I checked in?", "Who checked in today?" | `get_checkin` (with `team: true` for teammates), then `post_checkin` once the user agrees to the answers (rule 1) |
 | "What's on my desk?", "Open my Launch goal", "Tidy my desk" | `get_desk`, `ui_command` (QTR must be open on the desk) |
 | "Connect Asana" | `ui_command` with `start_connect` (the user signs in themselves) |
 | "Find everything about the launch" | `search`, then `fetch` to read one result in full, or `ask_brain` for a question answered from their own content |

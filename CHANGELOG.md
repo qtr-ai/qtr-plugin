@@ -2,6 +2,10 @@
 
 The QTR connector reads the newest entry and shows it to people on an older version of the skill, so write each entry for them: what they can do now, in a line or two.
 
+## 1.1.8 (2026-12-03)
+
+- Check in from Claude: "check in for me" drafts your answers to the team's check-in questions, and posts them once you say yes. Claude can also mark you Off for the day, take a check-in back, and tell you who has checked in today.
+
 ## 1.1.7 (2026-12-03)
 
 - Goals nothing has been done on are described kindly, as "Not started" and ready for a first step, with no percentages.

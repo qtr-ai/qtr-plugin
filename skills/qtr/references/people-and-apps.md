@@ -24,7 +24,11 @@ These need a team workspace, named with `workspace`:
 | "Give this to Kim and Ravi" | `create_task` or `update_task` with `assignees`: everyone the task is for |
 | "Add Ravi to this", "Take Kim off this" | `update_task` with `addAssignees` or `removeAssignees`; the others stay on it. `bulk_update_tasks` takes both for several tasks |
 
-- **Check-ins:** the Check in button on the Today card, and the Week card's Check-ins page, in a team workspace are the user's own step. Claude can read the team's week with `get_team_digest` and `get_team_tasks`, but there is no tool to post or clear a check-in; open the card for them with `ui_command` (`open_card`) and let them write it.
+- **Check-ins:** in a team workspace, the user answers the team's check-in questions once a day on check-in days (the Check in button on the Today card), or marks themselves Off.
+  - Read it with `get_checkin`: whether today is a check-in day, the questions with their `questionId`, and what the user already posted. Add `team: true` for what each teammate posted today.
+  - Post it with `post_checkin`: `answers` as `{ questionId, text }` for each question, or `off: true`. Draft the answers from what the user tells you (or from `get_tasks` for yesterday and today), keep each one short and in their voice, show them, and post only when they say yes: the whole team sees it (rule 1). Posting again replaces today's.
+  - Take it back with `clear_checkin` (rule 1).
+  - Only today's check-in can be posted or cleared, and only in a team workspace: name it with `workspace`.
 - **The team plan on the Week card:** in a team workspace the Week card leads with its tasks and a tinted "Team plan" panel under the week's heading (for example W10, Nov 30 – Dec 6). The panel shows the team's plan with "Read more", "Team ›" opens the Team page beside the card (each member's plan, Check-ins, How it's going), and "Write your plan" is where the user writes their own part. Each member writes their own plan for the week, and "Write your plan" and "Plan the week with Ansel" go away once the user's own plan has text. `save_week_plan` and `get_week_plan` work on the week's own note, not on a member's section of the team plan, so Claude can't write "Write your plan" for them; ask them to write it, or to use "Plan the week with Ansel" in the app. To read how the team's week looks, use `get_team_digest` and `get_team_tasks`.
 
 ## Sharing lists, goals and desks
