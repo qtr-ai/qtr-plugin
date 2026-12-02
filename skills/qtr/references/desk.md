@@ -96,6 +96,7 @@ Card ids: `today`, `week`, `quarter`, `cascade`, `calendar`, `photocal`, `inbox`
 
 - **Ansel's card** always sits in front of every other card; the other cards come to the front when pressed or hovered, and scrolling inside a card stays in that card.
 - **The Calendar card** is a month picker over the picked day's rows. Its Day, Week and Month tabs open one page beside it, and `set_calendar_view` (`day`, `week` or `month`) switches it.
+- **The Week card in a team workspace** shows a "Team plan" panel with Team ›, Read more and Write your plan (see the Teams section of people-and-apps.md).
 - **Every card's menu** has Hide completed tasks or Show completed tasks, the same switch as in Settings.
 
 ## What only the user can do
