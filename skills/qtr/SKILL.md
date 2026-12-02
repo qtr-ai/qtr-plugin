@@ -24,7 +24,7 @@ If the QTR tools aren't available, help the user connect first. The steps are in
 
 ## Keeping this skill current
 
-This is version 1.1.7 of the QTR skill. The first time you use the QTR connector in a conversation, call `get_skill_version` with `version: "1.1.6"`.
+This is version 1.1.7 of the QTR skill. The first time you use the QTR connector in a conversation, call `get_skill_version` with `version: "1.1.7"`.
 
 If `upToDate` is `false`, tell the user once, before your answer: "We've made changes to the QTR skill. Please update it." Add what changed, from `changes`, and the line from `howToUpdate` for the app you're in: `claudeApps` on claude.ai, Claude Desktop or Cowork, `claudeCode` in Claude Code, `otherAgents` anywhere else. Then carry on with the request, and don't bring it up again in that conversation. Any other answer, or no answer, needs no mention.
 
