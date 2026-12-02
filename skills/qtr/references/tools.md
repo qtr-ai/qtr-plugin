@@ -16,7 +16,7 @@ Every tool the QTR connector offers, by area. Generated from the connector's own
 - [Ansel: routines, nudges, background agents and automation](#ansel-routines-nudges-background-agents-and-automation) (12)
 - [Ansel: memory](#ansel-memory) (9)
 - [The open desk](#the-open-desk) (2)
-- [Teams](#teams) (5)
+- [Teams](#teams) (10)
 - [Notebook and meeting notes](#notebook-and-meeting-notes) (20)
 - [Period notes and journals](#period-notes-and-journals) (8)
 - [Lists and projects](#lists-and-projects) (8)
@@ -164,6 +164,11 @@ Every tool the QTR connector offers, by area. Generated from the connector's own
 | `get_checkin` | R | `team`, `workspace` | The user's check-in for today in a team workspace: whether today is a check-in day, the questions to answer (with their questionId), and what the user already posted, if anything. |
 | `post_checkin` | D | `answers`, `off`, `workspace` | Post the user's check-in for today in a team workspace, or mark them Off for the day. |
 | `clear_checkin` | D | `workspace` | Remove the user's check-in for today in a team workspace, whether they posted answers or marked themselves Off. |
+| `get_team_plans` | R | `week`, `member`, `workspace` | The team's week in a team workspace, as the Team plan panel shows it: the team's priorities for the week and each member's own plan. |
+| `save_team_priorities` | D | `text`*, `week`, `workspace` | Write the team's priorities for a week in a team workspace, the text at the top of the Team plan panel. |
+| `mark_win` | D | `taskId`, `goalId`, `text`, `workspace` | Mark a win for today in a team workspace: one of the user's tasks or goals, or a few words of their own. |
+| `get_wins` | R | `member`, `from`, `to`, `limit`, `workspace` | The wins the user, or a teammate, marked in a team workspace, newest first, each with its id. |
+| `remove_win` | D | `winId`*, `workspace` | Remove a win the user marked, by its id from get_wins. |
 
 ## Notebook and meeting notes
 
