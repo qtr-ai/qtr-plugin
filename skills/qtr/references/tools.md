@@ -16,7 +16,7 @@ Every tool the QTR connector offers, by area. Generated from the connector's own
 - [Ansel: routines, nudges, background agents and automation](#ansel-routines-nudges-background-agents-and-automation) (12)
 - [Ansel: memory](#ansel-memory) (9)
 - [The open desk](#the-open-desk) (2)
-- [Teams](#teams) (2)
+- [Teams](#teams) (5)
 - [Notebook and meeting notes](#notebook-and-meeting-notes) (20)
 - [Period notes and journals](#period-notes-and-journals) (8)
 - [Lists and projects](#lists-and-projects) (8)
@@ -141,12 +141,12 @@ Every tool the QTR connector offers, by area. Generated from the connector's own
 | `recall` | R | `query`, `from`, `to` | Look back at what the user and Ansel talked about and what Ansel remembers, with dates: day recaps (what was planned, decided and left open) and memory items, including ones that were replaced or… |
 | `get_memory` | R | `topic` | What Ansel remembers about the user, from both places it is kept: - memories: the memory graph (traits, routines, patterns, people and focus areas, learned from their activity or told by them),… |
 | `remember` | W | `fact`*, `kind`, `slot`, `until` | Save something the user tells you about themself, straight away: when they ask you to remember something ("remember that my sister's birthday is 3 May") or plainly state a lasting fact,… |
-| `import_memories` | W | `text`*, `from` | Bring in what another AI assistant knows about the user, when they paste its summary of them (for example ChatGPT's answer to "list everything you remember about me")… |
 | `correct_memory` | D | `nodeId`*, `text`* | Correct a memory that is wrong, e.g. |
 | `pin_memory` | D | `nodeId`* | Pin a memory so QTR keeps it exactly as it is and stops changing or fading it, e.g. |
 | `unpin_memory` | D | `nodeId`* | Unpin a memory so QTR may update or fade it again as it learns, e.g. |
 | `forget_memory` | D | `nodeId`* | Forget one memory, e.g. |
 | `forget_preference` | D | `category`*, `key`* | Forget a preference QTR remembered for the user, e.g. |
+| `import_memories` | W | `text`*, `from` | Bring in what another AI assistant knows about the user, when they paste its summary of them (for example ChatGPT's answer to "list everything you remember about me"). |
 
 ## The open desk
 
@@ -161,6 +161,9 @@ Every tool the QTR connector offers, by area. Generated from the connector's own
 |---|---|---|---|
 | `get_team_tasks` | R | `period`, `workspace` | In a team workspace, everyone's plate at once: for each member, how many tasks they have open and done in the period and what the open ones are, plus the tasks no one has. |
 | `get_team_digest` | R | `workspace` | The team workspace's week in one read: each person's open and finished tasks this week and their timed hours (heavy when over 40), how each team goal moved (its status and reason, what was… |
+| `get_checkin` | R | `team`, `workspace` | The user's check-in for today in a team workspace: whether today is a check-in day, the questions to answer (with their questionId), and what the user already posted, if anything. |
+| `post_checkin` | D | `answers`, `off`, `workspace` | Post the user's check-in for today in a team workspace, or mark them Off for the day. |
+| `clear_checkin` | D | `workspace` | Remove the user's check-in for today in a team workspace, whether they posted answers or marked themselves Off. |
 
 ## Notebook and meeting notes
 
