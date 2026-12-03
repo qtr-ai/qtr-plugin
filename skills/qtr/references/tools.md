@@ -166,7 +166,7 @@ Every tool the QTR connector offers, by area. Generated from the connector's own
 | `clear_checkin` | D | `workspace` | Remove the user's check-in for today in a team workspace, whether they posted answers or marked themselves Off. |
 | `get_team_plans` | R | `week`, `member`, `workspace` | The team's week in a team workspace, as the Team plan panel shows it: the team's priorities for the week and each member's own plan. |
 | `save_team_priorities` | D | `text`*, `week`, `workspace` | Write the team's priorities for a week in a team workspace, the text at the top of the Team plan panel. |
-| `mark_win` | D | `taskId`, `goalId`, `text`, `workspace` | Mark a win for today in a team workspace: one of the user's tasks or goals, or a few words of their own. |
+| `mark_win` | W | `taskId`, `goalId`, `text`, `workspace` | Mark a win for today in a team workspace: one of the user's tasks or goals, or a few words of their own. |
 | `get_wins` | R | `member`, `from`, `to`, `limit`, `workspace` | The wins the user, or a teammate, marked in a team workspace, newest first, each with its id. |
 | `remove_win` | D | `winId`*, `workspace` | Remove a win the user marked, by its id from get_wins. |
 
