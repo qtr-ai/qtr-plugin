@@ -13,7 +13,7 @@ compatibility: >-
   Needs the QTR MCP connector (https://api.qtr.ai/mcp/sse) and a QTR account, Free or Pro. A few REST
   routes work with the same sign-in.
 metadata:
-  version: "1.1.10"
+  version: "1.1.11"
 ---
 
 # QTR
@@ -24,7 +24,7 @@ If the QTR tools aren't available, help the user connect first. The steps are in
 
 ## Keeping this skill current
 
-This is version 1.1.10 of the QTR skill. The first time you use the QTR connector in a conversation, call `get_skill_version` with `version: "1.1.10"`.
+This is version 1.1.11 of the QTR skill. The first time you use the QTR connector in a conversation, call `get_skill_version` with `version: "1.1.11"`.
 
 If `upToDate` is `false`, tell the user once, before your answer: "We've made changes to the QTR skill. Please update it." Add what changed, from `changes`, and the line from `howToUpdate` for the app you're in: `claudeApps` on claude.ai, Claude Desktop or Cowork, `claudeCode` in Claude Code, `otherAgents` anywhere else. Then carry on with the request, and don't bring it up again in that conversation. Any other answer, or no answer, needs no mention.
 
@@ -105,6 +105,7 @@ A button in a view can also send you a message as the user, such as "Time-block 
 | "Tell QTR what you know about me", or a pasted summary from ChatGPT or Gemini | `import_memories` with the text, one fact per line (rule 1) |
 | "Jot: call the bank", "Note this: ..." | `jot`, `create_notebook_note` |
 | "Turn these meeting notes into tasks" | `meeting_to_tasks` (rule 1) |
+| "What did we decide in the launch sync?", "Speaker A is Priya", "Record my meeting" | `list_meetings`, `get_meeting`; `rename_meeting_speaker`; recording needs the user's own click, so open the card with `ui_command` `open_card` `meetings` and point to Record |
 | "Start a 25-minute focus" | `start_focus` |
 | "I ran today" | `check_in_challenge` |
 | "How did the team's week go?", "What's on Priya's plate?" | `get_team_digest`, `get_tasks` with `member` |
