@@ -96,6 +96,7 @@ Asana, Todoist and ClickUp:
 | "Cancel my plan", "Can I get a refund?" | The user's own step: `ui_command` with `open_settings` and `section: "plan-billing"`. Cancel there offers to keep Pro until the end of the period (no refund), or to end it now: a full refund of what they paid if the latest charge is within 7 days, otherwise a prorated refund for the unused days. The dialog shows the exact amount. No tool cancels or refunds, so don't promise one |
 | "Start my week on Monday", "I moved to London" | `update_week_and_time_settings` (rule 1) |
 | "What plan am I on?", "How much AI do I have left?" | `get_plan` |
+| "When does my Pro end?", "I got an email that my Pro features end" | `get_plan`: `proEndsAt` is when Pro from a Pro code or grant ends. Seven days before, QTR emails a reminder with Keep Pro. Keeping Pro is the user's own step: `ui_command` with `open_upgrade` opens "Choose your plan", where Keep Pro saves a card and charges first on the day the free Pro ends. Without it, the Pro features end that day and the account is on Free; tasks, goals and notes stay. A subscriber whose renewal QTR turned off gets the same email, and Keep Pro there turns renewal back on |
 | "What's my score?", "...my streak?" | `get_score`, `get_streak` |
 | "What's my referral link?" | `get_referral_link` |
 | "Anything new for me?" | `get_notifications` (the bell) |

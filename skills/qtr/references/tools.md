@@ -316,7 +316,7 @@ Every tool the QTR connector offers, by area. Generated from the connector's own
 | `update_week_and_time_settings` | D | `firstDayOfWeek`, `timeZone` | Change which day the user's week starts on, or their time zone ("start my week on Monday", "I moved to London"). |
 | `get_score` | R | none | Get the user's current score, level, and credibility factor |
 | `get_streak` | R | none | Get the user's current activity streak and freeze days |
-| `get_plan` | R | none | Get the user's plan (PRO, TRIAL or FREE), when a trial ends, and how much of the monthly AI allowance and the task and goal limits is used and left (limit null means unlimited). |
+| `get_plan` | R | none | Get the user's plan (PRO, TRIAL or FREE), when a trial ends, when Pro from a Pro code or grant ends (proEndsAt), and how much of the monthly AI allowance and the task and goal limits is used and left (limit null means unlimited). |
 | `get_referral_link` | R | none | Get the link and code the user shares to refer friends to QTR, with how many people they invited, how many signed up, and the credit earned. |
 | `get_notifications` | R | `unseenOnly`, `limit` | The user's notification bell, newest first: mentions, comments on their tasks, shares, workspace and challenge invites and their answers, notes and replies people sent. |
 | `get_notification_settings` | R | none | Get the user's notification settings: when the daily pending-tasks email goes out (or off), the weekly review email day, the product update and tips emails, and the notification types switched off… |
