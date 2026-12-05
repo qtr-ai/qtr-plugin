@@ -2,6 +2,10 @@
 
 The QTR connector reads the newest entry and shows it to people on an older version of the skill, so write each entry for them: what they can do now, in a line or two.
 
+## 1.1.11 (2026-12-06)
+
+- Meeting notes: ask Claude what was decided in a meeting you recorded in QTR, who owns which action item, or to name a speaker ("Speaker A is Priya"). Claude can turn your action items into tasks once you say yes. Recording itself starts from the Meeting notes card.
+
 ## 1.1.10 (2026-12-05)
 
 - Linear: connect it in QTR, and Claude can see your Linear connection, look inside its teams, sync it now, and send tasks to Linear. Issues assigned to you arrive as tasks, and ticking one off in QTR marks it done in Linear.
