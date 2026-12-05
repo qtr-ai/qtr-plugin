@@ -61,7 +61,7 @@ Card ids: `today`, `week`, `quarter`, `cascade`, `calendar`, `photocal`, `inbox`
 | `open_share_sheet` | cardId |  |
 | `open_settings` | section: general | notifications | connectors | ai-provider | automation | ansel | ansel-activity | ansel-routines | ansel-memory | profile | workspaces | plan-billing | refer-earn | help-about. ansel opens the Ansel settings (how much Ansel speaks up, brief and wrap hours, muted nudges); ansel-activity opens the list of what Ansel read and changed; ansel-routines opens the routines Ansel runs on a schedule, with their runs; ansel-memory opens what Ansel remembers about the user |  |
 | `switch_workspace` | workspaceId |  |
-| `start_connect` | provider: asana | todoist | clickup | google | outlook |  |
+| `start_connect` | provider: asana | todoist | clickup | linear | google | outlook |  |
 | `open_upgrade` | none |  |
 | `start_tour` | none |  |
 | `tuck_card` | cardId |  |
@@ -106,7 +106,7 @@ Some things need the user's own hands, and no tool does them. For each, open the
 
 | Thing | Open it with |
 |---|---|
-| Sign in to connect Google or Outlook Calendar, Asana, Todoist or ClickUp | `ui_command` with `start_connect` and the `provider` |
+| Sign in to connect Google or Outlook Calendar, Asana, Todoist, ClickUp or Linear | `ui_command` with `start_connect` and the `provider` |
 | Connect Google contacts | `open_settings` with `section: "connectors"` |
 | Change plan or pay | `open_upgrade`, or `open_settings` with `section: "plan-billing"` |
 | Enter their own AI key | `open_settings` with `section: "ai-provider"` |

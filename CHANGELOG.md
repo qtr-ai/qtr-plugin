@@ -2,6 +2,11 @@
 
 The QTR connector reads the newest entry and shows it to people on an older version of the skill, so write each entry for them: what they can do now, in a line or two.
 
+## 1.1.10 (2026-12-05)
+
+- Linear: connect it in QTR, and Claude can see your Linear connection, look inside its teams, sync it now, and send tasks to Linear. Issues assigned to you arrive as tasks, and ticking one off in QTR marks it done in Linear.
+- Pro from a code: ask Claude when your Pro ends and how Keep Pro carries it on as a paid plan from that date.
+
 ## 1.1.9 (2026-12-03)
 
 - Team plans from Claude: ask what everyone is working on this week, write your own plan for the team, and set the team's priorities, each saved once you say yes.
