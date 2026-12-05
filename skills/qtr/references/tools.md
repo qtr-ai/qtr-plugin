@@ -23,7 +23,7 @@ Every tool the QTR connector offers, by area. Generated from the connector's own
 - [Focus](#focus) (9)
 - [Habit challenges](#habit-challenges) (11)
 - [Calendars](#calendars) (6)
-- [Connected apps (Asana, Todoist, ClickUp)](#connected-apps-asana-todoist-clickup) (8)
+- [Connected apps (Asana, Todoist, ClickUp, Linear)](#connected-apps-asana-todoist-clickup-linear) (8)
 - [Sharing and desks](#sharing-and-desks) (11)
 - [Workspaces](#workspaces) (11)
 - [Account, settings and support](#account-settings-and-support) (15)
@@ -262,12 +262,12 @@ Every tool the QTR connector offers, by area. Generated from the connector's own
 | `discover_calendars` | D | `calendarId` | Look for calendars added to a connected Google or Outlook account since it was connected, and add them to QTR, e.g. |
 | `disconnect_calendar` | D | `calendarId`*, `scope`, `removeEvents` | Disconnect a calendar from QTR. |
 
-## Connected apps (Asana, Todoist, ClickUp)
+## Connected apps (Asana, Todoist, ClickUp, Linear)
 
 | Tool | | Parameters | What it does |
 |---|---|---|---|
-| `list_connections` | R | none | List the user's connected task apps (Asana, Todoist, ClickUp): each connection's id, status, whether it is paused or needs reconnecting, two-way sync, last sync, the QTR workspace it syncs with,… |
-| `browse_integration` | R | `connectionId`*, `what`, `workspaceId` | Look inside a connected app: its workspaces, its projects (Asana; in Todoist the workspaces are its projects, in ClickUp its lists), or the tasks in one of them. |
+| `list_connections` | R | none | List the user's connected task apps (Asana, Todoist, ClickUp, Linear): each connection's id, status, whether it is paused or needs reconnecting, two-way sync, last sync, the QTR workspace it syncs… |
+| `browse_integration` | R | `connectionId`*, `what`, `workspaceId` | Look inside a connected app: its workspaces, its projects (Asana; in Todoist the workspaces are its projects, in ClickUp its lists, in Linear its teams), or the tasks in one of them. |
 | `sync_integration_now` | D | `connectionId`* | Pull the latest tasks from a connected app now instead of waiting for the next automatic sync. |
 | `pause_integration` | D | `connectionId`* | Pause syncing with a connected app ("pause my Asana sync for today"). |
 | `resume_integration` | D | `connectionId`* | Resume syncing with a paused connected app. |
