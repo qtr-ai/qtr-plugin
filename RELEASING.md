@@ -16,3 +16,13 @@ People get a new version only when its number changes. The QTR connector compare
 4. Push to `main`. The "Check the version" workflow fails if the numbers don't match or the changelog has no entry for the new version.
 
 Within an hour the connector starts telling people on older versions to update. claude.ai, Claude Desktop and Cowork pick up the new version from Anthropic's directory by themselves.
+
+## The ChatGPT package
+
+ChatGPT's plugin directory takes a ZIP, built from `openai/plugin.json` (listing, review cases, release notes) and `openai/mcp.json` (the connector and its sign-in). The build takes the version from `.claude-plugin/plugin.json` and the logo from `assets/icon-sage.png`:
+
+```
+node scripts/build-openai.js
+```
+
+It writes `dist/qtr-openai.zip` (not committed) and stops if the review needs more or fewer test cases or a listing field is too long. Upload the ZIP at platform.openai.com. Any change to the package needs a new upload and another review; changes to the connector's tools are picked up by OpenAI's daily scan without one.
