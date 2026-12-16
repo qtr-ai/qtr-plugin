@@ -32,11 +32,11 @@ Both tools work only while QTR is open on the desk.
 
 ## Desk commands
 
-Card ids: `today`, `week`, `quarter`, `cascade`, `calendar`, `photocal`, `inbox`, `important`, `urgent`, `matrix`, `notebook`, `jot`, `clock`, `gita`, `ansel`, `breather`, `meditation`; or `goal:<id>`, `list:<id>`, `book:<id>`, `int:<id>`, `day:<YYYY-MM-DD>`.
+Card ids: `today`, `week`, `quarter`, `cascade`, `calendar`, `photocal`, `inbox`, `important`, `urgent`, `matrix`, `notebook`, `jot`, `meetings`, `clock`, `gita`, `ansel`, `breather`, `meditation`; or `goal:<id>`, `list:<id>`, `book:<id>`, `int:<id>`, `day:<YYYY-MM-DD>`.
 
 | Command | Arguments | Asks the user first |
 |---|---|---|
-| `open_card` | cardId, or name (+ kind?: goal | list | book | connection) to open one by what the user calls it. cardId: a catalog id (today, week, quarter, cascade, calendar, photocal, inbox, important, urgent, matrix, notebook, jot, clock, gita, ansel, breather, meditation) or goal:<id>, list:<id>, book:<id>, int:<id>, day:<YYYY-MM-DD> |  |
+| `open_card` | cardId, or name (+ kind?: goal | list | book | connection) to open one by what the user calls it. cardId: a catalog id (today, week, quarter, cascade, calendar, photocal, inbox, important, urgent, matrix, notebook, jot, meetings, clock, gita, ansel, breather, meditation) or goal:<id>, list:<id>, book:<id>, int:<id>, day:<YYYY-MM-DD> |  |
 | `focus_card` | cardId |  |
 | `full_screen` | cardId |  |
 | `exit_full` | none |  |
@@ -80,8 +80,8 @@ Card ids: `today`, `week`, `quarter`, `cascade`, `calendar`, `photocal`, `inbox`
 | `lock_desk` | locked: true | false. Only unlock when the user asks. |  |
 | `install_pack` | packId |  |
 | `remove_pack` | packId |  |
-| `take_from_shelf` | item: a Card shelf item id: today, week, quarter, cascade, goals, calendar, photocal, inbox, lists, connections, matrix, important, urgent, notebook, jot, notebooks, clock, breather, meditation, gita, challenges. Puts it in the Cards menu; a card also comes out on the desk |  |
-| `put_back_on_shelf` | item: a Card shelf item id: today, week, quarter, cascade, goals, calendar, photocal, inbox, lists, connections, matrix, important, urgent, notebook, jot, notebooks, clock, breather, meditation, gita, challenges. Takes it off the Cards menu and tucks its cards away |  |
+| `take_from_shelf` | item: a Card shelf item id: today, week, quarter, cascade, goals, calendar, photocal, inbox, lists, connections, matrix, important, urgent, notebook, jot, meetings, notebooks, clock, breather, meditation, gita, challenges. Puts it in the Cards menu; a card also comes out on the desk |  |
+| `put_back_on_shelf` | item: a Card shelf item id: today, week, quarter, cascade, goals, calendar, photocal, inbox, lists, connections, matrix, important, urgent, notebook, jot, meetings, notebooks, clock, breather, meditation, gita, challenges. Takes it off the Cards menu and tucks its cards away |  |
 | `switch_desk` | deskId or a preset name |  |
 | `save_desk` | none |  |
 | `save_desk_as` | name |  |
