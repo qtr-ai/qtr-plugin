@@ -105,7 +105,7 @@ A button in a view can also send you a message as the user, such as "Time-block 
 | "Tell QTR what you know about me", or a pasted summary from ChatGPT or Gemini | `import_memories` with the text, one fact per line (rule 1) |
 | "Jot: call the bank", "Note this: ..." | `jot`, `create_notebook_note` |
 | "Turn these meeting notes into tasks" | `meeting_to_tasks` (rule 1) |
-| "What did we decide in the launch sync?", "Speaker A is Priya", "Record my meeting" | `list_meetings`, `get_meeting`; `rename_meeting_speaker`; recording needs the user's own click, so open the card with `ui_command` `open_card` `meetings` and point to Record |
+| "What did we decide in the launch sync?", "Speaker A is Priya", "Record my meeting" | `list_meetings`, `get_meeting`; `rename_meeting_speaker`; recording needs the user's own click, so open the card with `ui_command` `open_card` `meetings` and point to New meeting |
 | "Start a 25-minute focus" | `start_focus` |
 | "I ran today" | `check_in_challenge` |
 | "How did the team's week go?", "What's on Priya's plate?" | `get_team_digest`, `get_tasks` with `member` |
