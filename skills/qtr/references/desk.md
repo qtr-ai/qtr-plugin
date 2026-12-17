@@ -1,6 +1,6 @@
 # The open desk
 
-In the QTR app, the user works on a desk of cards. Two connector tools reach the desk they have open right now, in the browser or the QTR Mac app:
+In the QTR app, the user works on a desk of cards. Two connector tools reach the desk they have open right now, in the browser or the QTR desktop app (Mac, Windows or Linux):
 
 - **`get_desk`** reads it: the desk's name, the cards front to back, and what each card shows (tasks, goals, notes). Pass `cardId` to read one card.
 - **`ui_command`** acts on it the way the user would by hand: open, move, resize, tidy or tuck cards, flip a goal card, step a card to another day, switch or save desks, open a Settings page, start connecting an app, or start the Breather or the tour.
@@ -16,7 +16,7 @@ In the QTR app, the user works on a desk of cards. Two connector tools reach the
 ## When QTR isn't open
 
 Both tools work only while QTR is open on the desk.
-- **No desk open:** the result says so. Ask the user to open app.qtr.ai or the Mac app and try again.
+- **No desk open:** the result says so. Ask the user to open app.qtr.ai or the QTR desktop app and try again.
 - **More than one tab open:** the command goes to the one in front, or else the one used last.
 - **Saved desks:** to see the user's saved desks without the app open, use `list_desks`.
 
