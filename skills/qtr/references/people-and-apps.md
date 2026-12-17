@@ -87,7 +87,7 @@ Asana, Todoist, ClickUp, Linear, Google Tasks, Microsoft To Do and Microsoft Pla
 - **Disconnect:** `disconnect_integration`. Its tasks stay in QTR unless `removeTasks` is true (rule 1).
 - **Connect:** `ui_command` with `start_connect` (`provider` `asana`, `todoist`, `clickup`, `linear`, `google-tasks`, `microsoft-todo` or `microsoft-planner`) while QTR is open.
 - **Linear:** the issues assigned to the user arrive as tasks with the Linear badge, and ticking one off in QTR marks it done in Linear. Its teams are what the other apps call projects, in `browse_integration` and the sync settings. Comments from Linear aren't read; `get_app_comments` covers Asana, Todoist and ClickUp.
-- **Google Tasks and Microsoft To Do:** sync both ways like Todoist. Tasks come in from the lists the user picks (all if none), and creating, editing, completing or deleting in QTR changes the app. New QTR tasks go to the default list. Each has its own sign-in, separate from the calendar connection, and shows under "Add a connection" only where QTR has set it up.
+- **Google Tasks and Microsoft To Do:** sync both ways like Todoist. Tasks come in from the lists the user picks (all if none), and creating, editing, completing or deleting in QTR changes the app. New QTR tasks go to the list picked for new tasks on the connection, or the default list if none. Each has its own sign-in, separate from the calendar connection, and shows under "Add a connection" only where QTR has set it up.
 - **Microsoft Planner:** read only. The Planner tasks assigned to the user arrive, and completing or editing them in QTR changes nothing in Planner. Changes arrive at the full check (about every 30 minutes) or with `sync_integration_now`.
 
 ## Account, notifications and support
