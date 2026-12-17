@@ -78,7 +78,7 @@ Tools work in the user's personal workspace unless a call names another:
 
 ## Connected apps
 
-Asana, Todoist, ClickUp and Linear:
+Asana, Todoist, ClickUp and Linear sync both ways; Trello, Monday and Notion are read-only:
 
 - **Read:** `list_connections` shows status, paused or needs-reconnect, two-way sync, and what syncs. `browse_integration` looks at an app's workspaces, projects or lists, and their tasks.
 - **Sync:** `sync_integration_now` syncs now. `pause_integration` and `resume_integration` pause and resume.
@@ -87,7 +87,11 @@ Asana, Todoist, ClickUp and Linear:
 - **Disconnect:** `disconnect_integration`. Its tasks stay in QTR unless `removeTasks` is true (rule 1).
 - **Connect:** `ui_command` with `start_connect` (`provider` `asana`, `todoist`, `clickup`, `linear`, `trello`, `monday` or `notion`) while QTR is open.
 - **Linear:** the issues assigned to the user arrive as tasks with the Linear badge, and ticking one off in QTR marks it done in Linear. Its teams are what the other apps call projects, in `browse_integration` and the sync settings. Comments from Linear aren't read; `get_app_comments` covers Asana, Todoist and ClickUp.
-- **Trello, Monday and Notion:** read-only. QTR only reads them, so ticking, editing or deleting a task in QTR changes nothing in the app, and `export_tasks_to_integration` doesn't apply. `browse_integration` doesn't list their tasks. Trello brings in the cards the user is a member of; a card is done when its due date is marked complete or it's archived. Monday brings in the items assigned to the user on boards with a people column (a board without one only when picked, with every item); an item is done on its status column's "done" label. Notion brings in the rows whose first people property includes the user, from the databases the user shared with QTR (a database with no people property brings every row); a row is done when its status is in the "Complete" group or its checkbox is ticked. Trello and Monday have no quick check, so changes come in at the full check (about every 30 minutes) or `sync_integration_now`; Notion changes come in within about 5 minutes.
+- **Trello, Monday and Notion (read-only):** QTR only reads them. The two-way, default-project and sending bullets above don't apply to them: ticking, editing or deleting a task in QTR changes nothing in the app, and `export_tasks_to_integration` doesn't apply. `browse_integration` doesn't list their tasks. `sync_integration_now`, `pause_integration`, `resume_integration` and `disconnect_integration` work on any connection.
+  - **Trello:** the cards the user is a member of. Done when the due date is marked complete or the card is archived.
+  - **Monday:** the items assigned to the user on boards with a people column. A board without one comes in only when picked, with every item. Done on the status column's "done" label.
+  - **Notion:** from the databases shared with QTR, the rows whose first people property includes the user; a database with no people property brings every row. Done when the Status shows an option in the "Complete" group, or, in a database with no Status property, when the first checkbox is ticked.
+  - **Timing:** Trello and Monday have no quick check, so changes come in at the full check (about every 30 minutes) or `sync_integration_now`. Notion changes come in within about 5 minutes.
 
 ## Account, notifications and support
 
