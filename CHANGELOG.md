@@ -2,6 +2,10 @@
 
 The QTR connector reads the newest entry and shows it to people on an older version of the skill, so write each entry for them: what they can do now, in a line or two.
 
+## 1.1.12 (2026-12-17)
+
+- Claude now knows every way to start a meeting recording in QTR: New meeting on the Meetings card, Record this meeting on a calendar event, the prompt when a meeting starts, or the QTR desktop app's menu bar or tray.
+
 ## 1.1.11 (2026-12-17)
 
 - Meeting notes, now for everyone: ask Claude what was decided in a meeting you recorded in QTR, who owns which action item, or to name a speaker ("Speaker A is Priya"). Claude can turn your action items into tasks once you say yes. You start a recording yourself, with New meeting on the Meetings card.
