@@ -78,15 +78,16 @@ Tools work in the user's personal workspace unless a call names another:
 
 ## Connected apps
 
-Asana, Todoist, ClickUp and Linear:
+Asana, Todoist, ClickUp, Linear and Jira:
 
 - **Read:** `list_connections` shows status, paused or needs-reconnect, two-way sync, and what syncs. `browse_integration` looks at an app's workspaces, projects or lists, and their tasks.
 - **Sync:** `sync_integration_now` syncs now. `pause_integration` and `resume_integration` pause and resume.
 - **Settings:** `update_integration_settings` sets the QTR workspace it syncs with, which projects or lists sync, the default project, and two-way sync.
 - **Sending tasks:** `export_tasks_to_integration` sends chosen tasks, or every open task, to the app (rule 1).
 - **Disconnect:** `disconnect_integration`. Its tasks stay in QTR unless `removeTasks` is true (rule 1).
-- **Connect:** `ui_command` with `start_connect` (`provider` `asana`, `todoist`, `clickup` or `linear`) while QTR is open.
+- **Connect:** `ui_command` with `start_connect` (`provider` `asana`, `todoist`, `clickup`, `linear` or `jira`) while QTR is open.
 - **Linear:** the issues assigned to the user arrive as tasks with the Linear badge, and ticking one off in QTR marks it done in Linear. Its teams are what the other apps call projects, in `browse_integration` and the sync settings. Comments from Linear aren't read; `get_app_comments` covers Asana, Todoist and ClickUp.
+- **Jira:** the Jira Cloud issues assigned to the user arrive as tasks, and ticking one off in QTR moves the issue to Done in Jira (unticking moves it back; if its workflow has no such step the tick stays in QTR). Title, description and date edits stay in QTR only. QTR never creates Jira issues. `browse_integration` doesn't list Jira issues.
 
 ## Account, notifications and support
 
