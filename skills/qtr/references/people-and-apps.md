@@ -78,20 +78,25 @@ Tools work in the user's personal workspace unless a call names another:
 
 ## Connected apps
 
-Asana, Todoist, ClickUp and Linear can sync both ways; Trello, Monday and Notion are read-only:
+Asana, Todoist, ClickUp and Linear can sync both ways. Trello, Monday and Notion are read-only. Zendesk, Intercom and Freshdesk are read-only too, except that ticking or unticking a task closes or reopens the ticket or conversation in the app:
 
 - **Read:** `list_connections` shows status, paused or needs-reconnect, two-way sync, and what syncs. `browse_integration` looks at an app's workspaces, projects or lists, and their tasks.
 - **Sync:** `sync_integration_now` syncs now. `pause_integration` and `resume_integration` pause and resume.
 - **Settings:** `update_integration_settings` sets the QTR workspace it syncs with, which projects or lists sync, the default project, and two-way sync.
 - **Sending tasks:** `export_tasks_to_integration` sends chosen tasks, or every open task, to the app (rule 1).
 - **Disconnect:** `disconnect_integration`. Its tasks stay in QTR unless `removeTasks` is true (rule 1).
-- **Connect:** `ui_command` with `start_connect` (`provider` `asana`, `todoist`, `clickup`, `linear`, `trello`, `monday` or `notion`) while QTR is open.
+- **Connect:** `ui_command` with `start_connect` (`provider` `asana`, `todoist`, `clickup`, `linear`, `trello`, `monday`, `notion`, `zendesk`, `intercom` or `freshdesk`) while QTR is open.
 - **Linear:** the issues assigned to the user arrive as tasks with the Linear badge, and ticking one off in QTR marks it done in Linear. Its teams are what the other apps call projects, in `browse_integration` and the sync settings. Comments from Linear aren't read; `get_app_comments` covers Asana, Todoist and ClickUp.
 - **Trello, Monday and Notion (read-only):** QTR only reads them. The two-way, default-project and sending bullets above don't apply to them: ticking, editing or deleting a task in QTR changes nothing in the app, and `export_tasks_to_integration` doesn't apply. `browse_integration` doesn't list their tasks. `sync_integration_now`, `pause_integration`, `resume_integration` and `disconnect_integration` work on any connection.
   - **Trello:** the cards the user is a member of. Done when the due date is marked complete or the card is archived.
   - **Monday:** the items assigned to the user on boards with a people column. A board without one comes in only when picked, with every item. Done when the status column shows a status label Monday counts as done.
   - **Notion:** with no databases picked, only the shared databases that have a people property and a Status or Checkbox property, and in them the rows whose first people property includes the user. A database without a people property comes in only when picked, with every row. Done when the Status shows an option in the "Complete" group, or, in a database with no Status property, when the first checkbox is ticked.
   - **Timing:** Trello has no quick check, so changes come in at the full check (about every 30 minutes) or `sync_integration_now`. Monday changes come in about every 2 hours, because Monday caps an app's calls per day, or straight away with `sync_integration_now`. Notion changes come in within about 5 minutes.
+- **Zendesk, Intercom and Freshdesk (read-only, but status goes back):** they only send tickets and conversations into QTR. Ticking a task solves, closes or resolves it in the app and unticking reopens it; title, notes and date edits stay in QTR; QTR never creates or deletes tickets. The two-way, default-project and sending bullets above don't apply to them, and `export_tasks_to_integration` doesn't apply. `browse_integration` lists their open items assigned to the user. Connecting needs the user's own input: Zendesk asks for the company address, Freshdesk for the address and an API key.
+  - **Zendesk:** the tickets assigned to the user that aren't solved or closed. Ticking marks the ticket Solved, unticking sets it back to Open. A closed ticket can't be reopened: it stays closed and the task leaves QTR at the next full check.
+  - **Intercom:** the open and snoozed conversations assigned to the admin the user approved. Ticking closes the conversation, unticking reopens it.
+  - **Freshdesk:** the open and pending tickets assigned to the user. Ticking marks the ticket Resolved, unticking sets it back to Open.
+  - **Timing:** a quick check about every 5 minutes, a full check about every 30 minutes (an item reassigned away leaves QTR then), or `sync_integration_now`.
 
 ## Account, notifications and support
 
