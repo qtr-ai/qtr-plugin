@@ -2,6 +2,10 @@
 
 The QTR connector reads the newest entry and shows it to people on an older version of the skill, so write each entry for them: what they can do now, in a line or two.
 
+## 1.1.13 (2026-12-17)
+
+- Claude now knows QTR's desktop app runs on Mac, Windows and Linux, and points you to it on any of them when no desk is open.
+
 ## 1.1.12 (2026-12-17)
 
 - Claude now knows every way to start a meeting recording in QTR: New meeting on the Meetings card, Record this meeting on a calendar event, the prompt when a meeting starts, or the QTR desktop app's menu bar or tray.
