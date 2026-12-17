@@ -78,15 +78,17 @@ Tools work in the user's personal workspace unless a call names another:
 
 ## Connected apps
 
-Asana, Todoist, ClickUp and Linear:
+Asana, Todoist, ClickUp, Linear, Google Tasks, Microsoft To Do and Microsoft Planner:
 
-- **Read:** `list_connections` shows status, paused or needs-reconnect, two-way sync, and what syncs. `browse_integration` looks at an app's workspaces, projects or lists, and their tasks.
+- **Read:** `list_connections` shows status, paused or needs-reconnect, two-way sync, and what syncs. `browse_integration` looks at an app's workspaces, projects or lists, and their tasks. For Google Tasks, Microsoft To Do and Microsoft Planner it shows the lists or plans only, not their tasks.
 - **Sync:** `sync_integration_now` syncs now. `pause_integration` and `resume_integration` pause and resume.
 - **Settings:** `update_integration_settings` sets the QTR workspace it syncs with, which projects or lists sync, the default project, and two-way sync.
 - **Sending tasks:** `export_tasks_to_integration` sends chosen tasks, or every open task, to the app (rule 1).
 - **Disconnect:** `disconnect_integration`. Its tasks stay in QTR unless `removeTasks` is true (rule 1).
-- **Connect:** `ui_command` with `start_connect` (`provider` `asana`, `todoist`, `clickup` or `linear`) while QTR is open.
+- **Connect:** `ui_command` with `start_connect` (`provider` `asana`, `todoist`, `clickup`, `linear`, `google-tasks`, `microsoft-todo` or `microsoft-planner`) while QTR is open.
 - **Linear:** the issues assigned to the user arrive as tasks with the Linear badge, and ticking one off in QTR marks it done in Linear. Its teams are what the other apps call projects, in `browse_integration` and the sync settings. Comments from Linear aren't read; `get_app_comments` covers Asana, Todoist and ClickUp.
+- **Google Tasks and Microsoft To Do:** sync both ways like Todoist. Tasks come in from the lists the user picks (all if none), and creating, editing, completing or deleting in QTR changes the app. New QTR tasks go to the list picked for new tasks on the connection, or the default list if none. These apps keep only the date of a due: a due time set in QTR goes to them as the date only, and QTR keeps the time. Each has its own sign-in, separate from the calendar connection, and shows under "Add a connection" only where QTR has set it up.
+- **Microsoft Planner:** read only, and it needs a work or school Microsoft account (personal Microsoft accounts can't connect it). The Planner tasks assigned to the user arrive, and completing or editing them in QTR changes nothing in Planner. Changes arrive at the full check (about every 30 minutes) or with `sync_integration_now`.
 
 ## Account, notifications and support
 
