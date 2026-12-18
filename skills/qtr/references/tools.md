@@ -17,7 +17,7 @@ Every tool the QTR connector offers, by area. Generated from the connector's own
 - [Ansel: memory](#ansel-memory) (9)
 - [The open desk](#the-open-desk) (2)
 - [Teams](#teams) (10)
-- [Notebook and meeting notes](#notebook-and-meeting-notes) (24)
+- [Notebook and meeting notes](#notebook-and-meeting-notes) (25)
 - [Period notes and journals](#period-notes-and-journals) (8)
 - [Lists and projects](#lists-and-projects) (8)
 - [Focus](#focus) (9)
@@ -195,7 +195,8 @@ Every tool the QTR connector offers, by area. Generated from the connector's own
 | `rename_book` | D | `book`*, `name`* | Rename a notebook book. |
 | `delete_book` | D | `book`* | Delete a notebook book. |
 | `list_meetings` | R | `from`, `to`, `limit` | Meetings recorded with QTR meeting notes, newest first: ones the user recorded, and ones a teammate recorded and shared with them. |
-| `get_meeting` | R | `meetingId`*, `page` | One recorded meeting: its summary, decisions, action items with owners, open questions, who spoke, and the transcript, 200 lines a page. |
+| `get_meeting` | R | `meetingId`*, `page` | One recorded meeting: its summary, decisions, action items with owners, open questions, who spoke, the screenshots taken when someone shared their screen (what was shown and the words on it), and the transcript, 200 lines a page. |
+| `get_meeting_screenshot` | R | `meetingId`*, `screenshotId`* | One screenshot of a screen someone shared in a recorded meeting, as an image, with its time, what was shown and the words on it. |
 | `rename_meeting_speaker` | D | `meetingId`*, `speaker`*, `name`*, `email` | Name a voice in a recorded meeting, for "Speaker A is Priya"; the name changes in the transcript, the meeting note and the waiting tasks. |
 | `delete_meeting` | D | `meetingId`* | Delete a recorded meeting with its audio and transcript, for good. Only the person who recorded it can; the note made from it stays. |
 

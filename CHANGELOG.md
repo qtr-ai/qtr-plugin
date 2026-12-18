@@ -2,6 +2,10 @@
 
 The QTR connector reads the newest entry and shows it to people on an older version of the skill, so write each entry for them: what they can do now, in a line or two.
 
+## 1.1.14 (2026-12-18)
+
+- Screenshots in meeting notes: when someone shares their screen in Google Meet, Zoom or Teams, QTR saves what was shown, and Claude can answer from it ("what was on the revenue slide?") or look at the picture itself.
+
 ## 1.1.13 (2026-12-17)
 
 - Claude now knows QTR's desktop app runs on Mac, Windows and Linux, and points you to it on any of them when no desk is open.
