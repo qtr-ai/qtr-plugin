@@ -5,6 +5,7 @@ The QTR connector reads the newest entry and shows it to people on an older vers
 ## 1.1.14 (2026-12-18)
 
 - Screenshots in meeting notes: when someone shares their screen in Google Meet, Zoom or Teams, QTR saves what was shown, and Claude can answer from it ("what was on the revenue slide?") or look at the picture itself.
+- Ask Claude to show you how meeting notes work, and your open QTR desk plays a two-minute tour with Ansel: a demo call you record, stop and turn into tasks yourself.
 
 ## 1.1.13 (2026-12-17)
 

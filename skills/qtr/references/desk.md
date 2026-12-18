@@ -3,7 +3,7 @@
 In the QTR app, the user works on a desk of cards. Two connector tools reach the desk they have open right now, in the browser or the QTR desktop app (Mac, Windows or Linux):
 
 - **`get_desk`** reads it: the desk's name, the cards front to back, and what each card shows (tasks, goals, notes). Pass `cardId` to read one card.
-- **`ui_command`** acts on it the way the user would by hand: open, move, resize, tidy or tuck cards, flip a goal card, step a card to another day, switch or save desks, open a Settings page, start connecting an app, or start the Breather or the tour.
+- **`ui_command`** acts on it the way the user would by hand: open, move, resize, tidy or tuck cards, flip a goal card, step a card to another day, switch or save desks, open a Settings page, start connecting an app, or start the Breather or a tour (the welcome tour, or the Meetings tour).
 
 ## Contents
 
@@ -63,7 +63,7 @@ Card ids: `today`, `week`, `quarter`, `cascade`, `calendar`, `photocal`, `inbox`
 | `switch_workspace` | workspaceId |  |
 | `start_connect` | provider: asana | todoist | clickup | linear | google | outlook |  |
 | `open_upgrade` | none |  |
-| `start_tour` | none |  |
+| `start_tour` | tour?: meetings. With no tour, replays the welcome tour; meetings plays the Meetings card tour (a two-minute demo with Ansel's voice; nothing is recorded or saved) |  |
 | `tuck_card` | cardId |  |
 | `move_card` | cardId, and x + y, or beside: cardId + side: left | right |  |
 | `resize_card` | cardId, and w + h, or reset: true |  |
