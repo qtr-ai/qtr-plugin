@@ -78,14 +78,14 @@ Tools work in the user's personal workspace unless a call names another:
 
 ## Connected apps
 
-Asana, Todoist, ClickUp and Linear can sync both ways. Trello, Monday and Notion are read-only. Zendesk, Intercom and Freshdesk are read-only too, except that ticking or unticking a task closes or reopens the ticket or conversation in the app:
+Asana, Todoist, ClickUp and Linear can sync both ways. Trello, Monday and Notion are read-only. Zendesk, Intercom and Freshdesk are read-only too, except that ticking or unticking a task closes or reopens the ticket or conversation in the app. HubSpot and Salesforce are fully read-only:
 
 - **Read:** `list_connections` shows status, paused or needs-reconnect, two-way sync, and what syncs. `browse_integration` looks at an app's workspaces, projects or lists, and their tasks.
 - **Sync:** `sync_integration_now` syncs now. `pause_integration` and `resume_integration` pause and resume.
 - **Settings:** `update_integration_settings` sets the QTR workspace it syncs with, which projects or lists sync, the default project, and two-way sync.
 - **Sending tasks:** `export_tasks_to_integration` sends chosen tasks, or every open task, to the app (rule 1).
 - **Disconnect:** `disconnect_integration`. Its tasks stay in QTR unless `removeTasks` is true (rule 1).
-- **Connect:** `ui_command` with `start_connect` (`provider` `asana`, `todoist`, `clickup`, `linear`, `trello`, `monday`, `notion`, `zendesk`, `intercom` or `freshdesk`) while QTR is open.
+- **Connect:** `ui_command` with `start_connect` (`provider` `asana`, `todoist`, `clickup`, `linear`, `trello`, `monday`, `notion`, `zendesk`, `intercom`, `freshdesk`, `hubspot` or `salesforce`) while QTR is open.
 - **Linear:** the issues assigned to the user arrive as tasks with the Linear badge, and ticking one off in QTR marks it done in Linear. Its teams are what the other apps call projects, in `browse_integration` and the sync settings. Comments from Linear aren't read; `get_app_comments` covers Asana, Todoist and ClickUp.
 - **Trello, Monday and Notion (read-only):** QTR only reads them. The two-way, default-project and sending bullets above don't apply to them: ticking, editing or deleting a task in QTR changes nothing in the app, and `export_tasks_to_integration` doesn't apply. `browse_integration` doesn't list their tasks. `sync_integration_now`, `pause_integration`, `resume_integration` and `disconnect_integration` work on any connection.
   - **Trello:** the cards the user is a member of. Done when the due date is marked complete or the card is archived.
@@ -97,6 +97,10 @@ Asana, Todoist, ClickUp and Linear can sync both ways. Trello, Monday and Notion
   - **Intercom:** the open and snoozed conversations assigned to the admin the user approved. Ticking closes the conversation, unticking reopens it.
   - **Freshdesk:** the tickets assigned to the user that aren't resolved or closed, custom statuses included. Ticking marks the ticket Resolved, unticking sets it back to Open.
   - **Timing:** a quick check about every 5 minutes, a full check about every 30 minutes (an item reassigned away leaves QTR then), or `sync_integration_now`.
+- **HubSpot and Salesforce (read-only):** QTR only reads them. The two-way, default-project and sending bullets above don't apply: ticking, editing or deleting a task in QTR changes nothing in the app, and `export_tasks_to_integration` doesn't apply. `browse_integration` lists their open tasks owned by the user. Connecting needs the user's own sign-in and approval in the app, as the person whose tasks should come in.
+  - **HubSpot:** the CRM tasks owned by the user, each linking back to the task record. Tasks not completed come in as tasks, completed ones as done. A due date lands on the day it falls on in the user's own time zone.
+  - **Salesforce:** the Salesforce Tasks assigned to the user, each linking back to the task. Open tasks come in as tasks, closed ones as done. A due date lands on that same day; a task with no due date comes in without one. Only orgs that sign in at login.salesforce.com (production and Developer Edition) can connect; sandbox orgs (test.salesforce.com) can't yet.
+  - **Timing:** a quick check about every 5 minutes, a full check about every 30 minutes (a task reassigned away, or a deleted Salesforce task, leaves QTR then), or `sync_integration_now`.
 
 ## Account, notifications and support
 
