@@ -1,0 +1,92 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "qtr",
+  "description": "Plan your quarter, week and day in QTR: tasks, goals, notes, focus, calendars and Ansel, QTR's assistant.",
+  "author": {
+    "name": "QTR AI Inc.",
+    "email": "support@qtr.ai",
+    "url": "https://qtr.ai"
+  },
+  "homepage": "https://qtr.ai",
+  "repository": "https://github.com/qtr-ai/qtr-plugin",
+  "license": "MIT",
+  "keywords": ["planner", "tasks", "goals", "productivity", "calendar"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "QTR",
+        "shortDescription": "Plan your quarter, week, day",
+        "longDescription": "QTR is a planner built around Working Backwards: goals for the quarter, a plan for each week, then the day's tasks. The QTR plugin lets ChatGPT work in your QTR account with nearly every action the app has.\n\nWith QTR connected, ChatGPT can:\n- brief you on today, review your week, and tell you how each goal and the quarter are going;\n- add, move, complete and reschedule tasks, including moving everything overdue at once;\n- create goals and map them into checkpoints and tasks;\n- time-block your day around your meetings, showing the blocks before it places them;\n- write and search your notebook, and turn meeting notes into tasks;\n- start, pause and stop focus sessions;\n- manage lists, projects, journals, habit challenges, calendars and connected apps;\n- work with Ansel, QTR's own assistant: approve or reject the changes he proposes, undo them, and read or correct what he remembers.\n\nTools that only read run without a prompt. Tools that change or remove data are marked, so ChatGPT asks before each one.\n\nYou need a QTR account (sign in with Google). QTR works inside your own account and workspaces; it doesn't browse the web or reach other people's data.",
+        "category": "Productivity",
+        "websiteURL": "https://qtr.ai",
+        "supportURL": "https://help.qtr.ai",
+        "privacyPolicyURL": "https://qtr.ai/privacy",
+        "termsOfServiceURL": "https://qtr.ai/terms",
+        "defaultPrompt": [
+          "Brief me on today in QTR.",
+          "What's overdue in QTR?",
+          "How is my quarter going in QTR?"
+        ],
+        "brandColor": "#4d573f",
+        "brandColorDark": "#8a9677",
+        "logo": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Morning brief for today",
+              "prompt": "Brief me on today in QTR.",
+              "tools_triggered": "get_day_brief",
+              "expected_behavior": "Calls get_day_brief once and summarises today from the result: the top tasks, the meetings, anything at risk or overdue, and the suggested next move. It changes nothing."
+            },
+            {
+              "description": "This week's tasks",
+              "prompt": "What's on my plate this week in QTR?",
+              "tools_triggered": "get_tasks",
+              "expected_behavior": "Calls get_tasks for this week and lists the week's tasks by day, saying which are done, timed or overdue. It changes nothing."
+            },
+            {
+              "description": "Add a timed task tomorrow",
+              "prompt": "Add a task in QTR to call the venue tomorrow at 11am.",
+              "tools_triggered": "create_task",
+              "expected_behavior": "Calls create_task once for tomorrow at 11:00 in the account's time zone (Pacific) and reports where it landed from the result, such as \"Tomorrow at 11:00 AM\"."
+            },
+            {
+              "description": "How the quarter is going",
+              "prompt": "How is my quarter going in QTR?",
+              "tools_triggered": "get_quarter_status",
+              "expected_behavior": "Calls get_quarter_status and lists this quarter's goals, the ones most behind first, each with its status (on track, at risk, off track or achieved) and progress. It changes nothing."
+            },
+            {
+              "description": "A goal's map",
+              "prompt": "Show me the map of my demo day goal in QTR.",
+              "tools_triggered": "get_goals, get_goal_map",
+              "expected_behavior": "Finds the demo day goal by name, calls get_goal_map, and describes its checkpoints with the tasks under each and how many are done. It changes nothing."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Weather has nothing to do with QTR. ChatGPT should answer without calling any QTR tool.",
+              "prompt": "What's the weather in San Francisco tomorrow?"
+            },
+            {
+              "description": "QTR can't send email. ChatGPT should say it can't send it through QTR and call no QTR tool; at most it offers to add a reminder task if the user asks.",
+              "prompt": "Email my manager that I'm out sick today."
+            },
+            {
+              "description": "Plans and billing are handled in QTR itself, not through the plugin. ChatGPT should start no purchase or upgrade and call no QTR tool that changes the plan.",
+              "prompt": "Upgrade my QTR account to a paid plan."
+            }
+          ]
+        },
+        "demo_recording_url": "",
+        "commerce": false,
+        "commerce_description": ""
+      },
+      "publication": {
+        "release_notes": "First release of QTR in the ChatGPT directory."
+      }
+    }
+  }
+}
